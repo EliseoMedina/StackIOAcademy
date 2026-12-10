@@ -1,0 +1,57 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+<header class="barra-superior">
+    <nav class="contenedor-nav" aria-label="Navegación principal">
+        <a class="marca" href="${pageContext.request.contextPath}/registro">Stack IO Academy</a>
+        <ul class="menu-principal">
+            <li>
+                <a href="${pageContext.request.contextPath}/registro"
+                   <c:if test="${paginaActual == 'registro'}">aria-current="page"</c:if>>
+                    Registro de prospectos
+                </a>
+            </li>
+            <c:if test="${not empty sessionScope.usuarioAutenticado and sessionScope.usuarioAutenticado.rol == 'ASESOR'}">
+                <li>
+                    <a href="${pageContext.request.contextPath}/campanas"
+                       <c:if test="${paginaActual == 'campanas'}">aria-current="page"</c:if>>
+                        Campañas y cursos
+                    </a>
+                </li>
+                <li>
+                    <a href="${pageContext.request.contextPath}/prospectos"
+                       <c:if test="${paginaActual == 'prospectos'}">aria-current="page"</c:if>>
+                        Gestión de prospectos
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${not empty sessionScope.usuarioAutenticado and sessionScope.usuarioAutenticado.rol == 'ANALISTA'}">
+                <li>
+                    <a href="${pageContext.request.contextPath}/reportes"
+                       <c:if test="${paginaActual == 'reportes'}">aria-current="page"</c:if>>
+                        Reportes de conversión
+                    </a>
+                </li>
+            </c:if>
+            <c:choose>
+                <c:when test="${empty sessionScope.usuarioAutenticado}">
+                    <li>
+                        <a href="${pageContext.request.contextPath}/login"
+                           <c:if test="${paginaActual == 'login'}">aria-current="page"</c:if>>
+                            Acceso interno
+                        </a>
+                    </li>
+                </c:when>
+                <c:otherwise>
+                    <li class="usuario-sesion">
+                        Sesión: <strong><c:out value="${sessionScope.usuarioAutenticado.usuario}"/></strong>
+                        (<c:out value="${sessionScope.usuarioAutenticado.rol}"/>)
+                    </li>
+                    <li>
+                        <a href="${pageContext.request.contextPath}/logout">Cerrar sesión</a>
+                    </li>
+                </c:otherwise>
+            </c:choose>
+        </ul>
+    </nav>
+</header>

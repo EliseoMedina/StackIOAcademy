@@ -1,0 +1,346 @@
+:root {
+    --fondo-pagina: #f8fafc;
+    --fondo-tarjeta: #ffffff;
+    --texto-principal: #0f172a;
+    --texto-secundario: #334155;
+    --borde-suave: #cbd5e1;
+    --primario: #1e40af;
+    --primario-hover: #1e3a8a;
+    --secundario: #0f766e;
+    --secundario-hover: #115e59;
+    --exito-fondo: #ecfdf5;
+    --exito-borde: #047857;
+    --exito-texto: #064e3b;
+    --error-fondo: #fef2f2;
+    --error-borde: #b91c1c;
+    --error-texto: #7f1d1d;
+    --foco-anillo: #f59e0b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--texto-principal);
+    background-color: var(--fondo-pagina);
+}
+
+/* Enlace de salto para navegación con teclado */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--primario);
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 0.75rem;
+    top: 0.75rem;
+    outline: 3px solid var(--foco-anillo);
+    outline-offset: 2px;
+}
+
+/* Foco visible de alto contraste para teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--foco-anillo);
+    outline-offset: 2px;
+}
+
+.barra-superior {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-bottom: 4px solid var(--primario);
+}
+
+.contenedor-nav {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.marca {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu-principal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-principal a {
+    color: #f8fafc;
+    text-decoration: none;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.menu-principal a:hover,
+.menu-principal a[aria-current="page"] {
+    background-color: var(--primario);
+    border-color: #93c5fd;
+}
+
+.usuario-sesion {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    padding-left: 0.5rem;
+}
+
+.contenedor {
+    max-width: 1140px;
+    margin: 1.75rem auto;
+    padding: 0 1.25rem;
+}
+
+.tarjeta {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.tarjeta-angosta {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    color: var(--texto-principal);
+}
+
+h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+
+h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.subtitulo {
+    color: var(--texto-secundario);
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+}
+
+.campo {
+    margin-bottom: 1.15rem;
+}
+
+.campo label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--texto-principal);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--texto-principal);
+    background-color: #ffffff;
+    border: 2px solid #64748b;
+    border-radius: 6px;
+}
+
+.ayuda {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: var(--texto-secundario);
+}
+
+.fila-campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.6rem 1.2rem;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-primario {
+    background-color: var(--primario);
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: var(--primario-hover);
+}
+
+.btn-secundario {
+    background-color: var(--secundario);
+    color: #ffffff;
+}
+
+.btn-secundario:hover {
+    background-color: var(--secundario-hover);
+}
+
+.btn-neutro {
+    background-color: #ffffff;
+    color: var(--texto-principal);
+    border-color: #475569;
+}
+
+.btn-neutro:hover {
+    background-color: #e2e8f0;
+}
+
+.alerta {
+    padding: 1rem 1.2rem;
+    border-radius: 6px;
+    border-left: 6px solid;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+}
+
+.alerta-exito {
+    background-color: var(--exito-fondo);
+    border-color: var(--exito-borde);
+    color: var(--exito-texto);
+}
+
+.alerta-error {
+    background-color: var(--error-fondo);
+    border-color: var(--error-borde);
+    color: var(--error-texto);
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.75rem 0.8rem;
+    border-bottom: 1px solid var(--borde-suave);
+    vertical-align: middle;
+}
+
+th {
+    background-color: #e2e8f0;
+    color: var(--texto-principal);
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+.insignia {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 1px solid #475569;
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.insignia-nuevo {
+    background-color: #dbeafe;
+    border-color: #1d4ed8;
+    color: #1e3a8a;
+}
+
+.insignia-contactado {
+    background-color: #fef3c7;
+    border-color: #b45309;
+    color: #78350f;
+}
+
+.insignia-inscrito {
+    background-color: #d1fae5;
+    border-color: #047857;
+    color: #064e3b;
+}
+
+.form-en-linea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.form-en-linea select {
+    min-height: 40px;
+    padding: 0.35rem 0.5rem;
+    font-size: 16px;
+    border: 2px solid #64748b;
+    border-radius: 6px;
+}
+
+.pie-pagina {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
